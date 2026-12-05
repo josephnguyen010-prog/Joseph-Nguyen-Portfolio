@@ -39,9 +39,9 @@ interface ProjectItem {
 const projects: ProjectItem[] = [
     {
         image: venus,
-        title: "Venus: Blind Dating - Gamified",
+        title: "Venus: Dating, Gamified",
         href: "https://joinvenusapp.com",
-        description: "An iOS blind dating app for college students, built and shipped end to end. You match anonymously on Monday, trade doodles and clues through the week, then find each other at a surprise venue on Friday night - nobody sees a face until both people check in. React, Supabase and Capacitor, with the Claude API scoring compatibility; the link opens an interactive demo, no signup.",
+        description: "An iOS dating app for college students, built and shipped end to end. You match on Monday, play a week of icebreakers - doodles, questions, song swaps - that unlock clues about each other, then find each other at a surprise venue by the weekend. Photos are optional, earned piece by piece as a puzzle. React, Supabase and Capacitor, with the Claude API scoring compatibility; the link opens an interactive demo, no signup.",
     },
     {
         image: arrivals,

@@ -30,7 +30,7 @@ const ROLES: Role[] = [
     logo: venusLogo,
     fullBleed: true,
     blurb:
-      "Founded a college blind dating app with progressive hints, mutual opt-in, and " +
+      "Founded a gamified college dating app with progressive hints, mutual opt-in, and " +
       "GPS-verified check-in. Built a two-layer matching algorithm scoring compatibility " +
       "across 22 weighted dimensions on a 20-table Postgres backend, stress tested at 50 " +
       "concurrent users with zero failures.",
