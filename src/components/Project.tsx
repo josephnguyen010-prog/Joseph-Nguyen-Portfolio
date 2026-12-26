@@ -10,6 +10,9 @@ import jjk from '../assets/images/jjk.jpg';
 import roiPot from '../assets/images/roi-pot.jpg';
 // Captured out of the game itself, headless, so it is a real frame.
 import wildWest from '../assets/images/joes-wild-west-game.jpg';
+// Both captured from the running Flask apps, on their demo data.
+import hokieHouse from '../assets/images/hokie-house-swiper.jpg';
+import weewoo from '../assets/images/weewoo.jpg';
 import Reveal from './Reveal';
 import '../assets/styles/Project.scss';
 
@@ -30,7 +33,8 @@ const wildWestUrl = `${process.env.PUBLIC_URL}/joes-wild-west-game/`;
 interface ProjectItem {
     image: string;
     title: string;
-    href: string;
+    /** Left out when there is nothing public to open; the card is then not a link. */
+    href?: string;
     description: string;
 }
 
@@ -73,6 +77,17 @@ const projects: ProjectItem[] = [
         href: wildWestUrl,
         description: "A first-person western in one HTML file with no assets on disk - geometry, canvas textures and Web Audio gunshots are all generated at load. Analytic height-field terrain, height-aware AABB collision with walkable roofs, hitscan combat, waypoint-driven AI. Three.js and ~3,000 lines of vanilla JS; the link opens it.",
     },
+    {
+        image: hokieHouse,
+        title: "Hokie House Swiper",
+        href: "https://github.com/josephnguyen010-prog/hokie-house-swiper",
+        description: "Swipe Like or Pass on student housing floor plans around Virginia Tech. Roommates start a house hunt together, and the deck shows only places with a bedroom for everyone within the lowest budget. Maps the drive, walk and bus stops to campus. Flask and MySQL, on demo rents; the link opens the code.",
+    },
+    {
+        image: weewoo,
+        title: "WeeWoo: AMBER Alert Response Messaging",
+        description: "A messaging prototype for police teams responding to an AMBER Alert, built in a team of four. I owned the response groups module: create a group for an alert, assign officers, search, archive and chart by county. Role-based access for coordinators, officers and partners. Flask, MySQL and Bootstrap, on fictional data.",
+    },
 ];
 
 function Project() {
@@ -89,12 +104,21 @@ function Project() {
                     delay={(index % 2) * 110}
                     distance={30}
                 >
-                    <a href={project.href} target="_blank" rel="noreferrer">
-                        <img src={project.image} className="zoom" alt="thumbnail" width="100%"/>
-                    </a>
-                    <a href={project.href} target="_blank" rel="noreferrer">
-                        <h2>{project.title}</h2>
-                    </a>
+                    {project.href ? (
+                        <>
+                            <a href={project.href} target="_blank" rel="noreferrer">
+                                <img src={project.image} className="zoom" alt="thumbnail" width="100%"/>
+                            </a>
+                            <a href={project.href} target="_blank" rel="noreferrer">
+                                <h2>{project.title}</h2>
+                            </a>
+                        </>
+                    ) : (
+                        <>
+                            <img src={project.image} alt="thumbnail" width="100%" style={{ borderRadius: 5 }}/>
+                            <h2 style={{ textDecoration: 'none' }}>{project.title}</h2>
+                        </>
+                    )}
                     <p>{project.description}</p>
                 </Reveal>
             ))}
