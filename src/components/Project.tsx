@@ -29,6 +29,9 @@ const roiPotUrl = `${process.env.PUBLIC_URL}/roi-pot/`;
 // One self-contained HTML file in public/, built from the joes-western-game
 // repo. No relative asset paths, so it serves from this sub-path as is.
 const wildWestUrl = `${process.env.PUBLIC_URL}/joes-wild-west-game/`;
+// The browser version of the Flask app, built by browser/ in the hokie-house-swiper
+// repo and copied into public/.
+const hokieHouseUrl = `${process.env.PUBLIC_URL}/hokie-house-swiper/`;
 
 interface ProjectItem {
     image: string;
@@ -80,8 +83,8 @@ const projects: ProjectItem[] = [
     {
         image: hokieHouse,
         title: "Hokie House Swiper",
-        href: "https://github.com/josephnguyen010-prog/hokie-house-swiper",
-        description: "Swipe Like or Pass on student housing floor plans around Virginia Tech. Roommates start a house hunt together, and the deck shows only places with a bedroom for everyone within the lowest budget. Maps the drive, walk and bus stops to campus. Flask and MySQL, on demo rents; the link opens the code.",
+        href: hokieHouseUrl,
+        description: "Swipe Like or Pass on student housing floor plans around Virginia Tech. Roommates start a house hunt together, and the deck shows only places with a bedroom for everyone within the lowest budget. Maps the drive, walk and bus stops to campus. Built with Flask and MySQL, on demo rents; the link opens a version that runs in your browser.",
     },
     {
         image: weewoo,
