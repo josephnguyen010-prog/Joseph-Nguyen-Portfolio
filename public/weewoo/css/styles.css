@@ -1,0 +1,86 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #212529;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #000;
+}
+
+.card, .table, .form-control, .form-select, .btn, .modal-content {
+  border-radius: .25rem;
+}
+
+:root {
+  --ww-red: #dc3545;          --ww-orange: #fd7e14;
+  --ww-gradient: linear-gradient(90deg, #dc3545, #fd7e14);
+  --ww-tint: #fff1ec;         --ww-dark: #a52834;         --bs-link-color: var(--ww-dark);
+  --bs-link-hover-color: #6f1a23;
+}
+
+.ww-stripe {
+  height: 6px;
+  background: var(--ww-gradient);
+}
+
+.ww-banner {
+  background: var(--ww-gradient);
+  color: #fff;
+  border: 0;
+}
+.ww-banner .badge {
+  background: #fff;
+  color: var(--ww-red);
+}
+
+.btn-ww {
+  background: var(--ww-gradient);
+  color: #fff;
+  border: 0;
+}
+.btn-ww:hover {
+  background: var(--ww-dark);
+  color: #fff;
+}
+
+.submenu {
+  border-left: 4px solid var(--ww-red) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--ww-orange);
+  box-shadow: 0 0 0 .25rem rgba(253, 126, 20, .25);
+}
+
+.stat {
+  border-left: 4px solid var(--ww-red) !important;
+}
+
+.ww-highlight {
+  background: var(--ww-tint);
+  border: 1px solid #f5c2b3;
+}
+.ww-highlight > td {
+  background: var(--ww-tint) !important;
+}
+.badge-ww {
+  background: var(--ww-orange);
+  color: #fff;
+}
+
+.bubble {
+  max-width: 75%;
+}
+.bubble-mine {
+  background: var(--ww-tint);
+  border: 1px solid #f5c2b3;
+}
+.bubble-other {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+}
+
+.urgent {
+  border-left: 6px solid var(--ww-red) !important;
+}

@@ -22,7 +22,7 @@ Dark and light modes, responsive down to mobile, and every animation respects `p
 
 ## Projects
 
-Each project has its own repo; a built copy of each, except WeeWoo and Venus, is hosted inside this site under `public/`, so the links work without a separate deploy.
+Each project has its own repo; a built copy of each, except Venus, is hosted inside this site under `public/`, so the links work without a separate deploy.
 
 | Project | Live | Source |
 |---|---|---|
@@ -33,7 +33,7 @@ Each project has its own repo; a built copy of each, except WeeWoo and Venus, is
 | ROI-Pot: did you eat your money's worth? | [/roi-pot/](https://josephnguyen010-prog.github.io/Joseph-Nguyen-Portfolio/roi-pot/) | [ROI-Pot](https://github.com/josephnguyen010-prog/ROI-Pot) |
 | Joe's Wild West Game | [/joes-wild-west-game/](https://josephnguyen010-prog.github.io/Joseph-Nguyen-Portfolio/joes-wild-west-game/) | [joes-western-game](https://github.com/josephnguyen010-prog/joes-western-game) |
 | Hokie House Swiper (browser version of a Flask app) | [/hokie-house-swiper/](https://josephnguyen010-prog.github.io/Joseph-Nguyen-Portfolio/hokie-house-swiper/) | [hokie-house-swiper](https://github.com/josephnguyen010-prog/hokie-house-swiper) |
-| WeeWoo: AMBER Alert response messaging (team of four) | none | private |
+| WeeWoo: AMBER Alert response messaging (team of four; browser version of a Flask app) | [/weewoo/](https://josephnguyen010-prog.github.io/Joseph-Nguyen-Portfolio/weewoo/) | private |
 
 To update one, rebuild it in its own repo and replace its folder in `public/`. Each project's README says how.
 

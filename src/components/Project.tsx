@@ -33,6 +33,9 @@ const wildWestUrl = `${process.env.PUBLIC_URL}/joes-wild-west-game/`;
 // repo and copied into public/.
 const hokieHouseUrl = `${process.env.PUBLIC_URL}/hokie-house-swiper/`;
 
+// Built the same way, by browser/ in the private WeeWoo repo.
+const weewooUrl = `${process.env.PUBLIC_URL}/weewoo/`;
+
 interface ProjectItem {
     image: string;
     title: string;
@@ -89,7 +92,8 @@ const projects: ProjectItem[] = [
     {
         image: weewoo,
         title: "WeeWoo: AMBER Alert Response Messaging",
-        description: "A messaging prototype for police teams responding to an AMBER Alert, built in a team of four. I owned the response groups module: create a group for an alert, assign officers, search, archive and chart by county. Role-based access for coordinators, officers and partners. Flask, MySQL and Bootstrap, on fictional data.",
+        href: weewooUrl,
+        description: "A messaging prototype for police teams responding to an AMBER Alert, built in a team of four. I owned the response groups module: create a group for an alert, assign officers, search, archive and chart by county. Role-based access for coordinators, officers and partners. Flask, MySQL and Bootstrap, on fictional data; the link opens a version that runs in your browser.",
     },
 ];
 
