@@ -10,9 +10,9 @@ import jjk from '../assets/images/jjk.jpg';
 import roiPot from '../assets/images/roi-pot.jpg';
 // Captured out of the game itself, headless, so it is a real frame.
 import wildWest from '../assets/images/joes-wild-west-game.jpg';
-// Both captured from the running Flask apps, on their demo data.
+// Captured from the running Flask app, on its demo data.
 import hokieHouse from '../assets/images/hokie-house-swiper.jpg';
-import weewoo from '../assets/images/weewoo.jpg';
+import qrTree from '../assets/images/qr-tree.jpg';
 import ProjectPreview from './ProjectPreview';
 import Reveal from './Reveal';
 import '../assets/styles/Project.scss';
@@ -34,8 +34,8 @@ const wildWestUrl = `${process.env.PUBLIC_URL}/joes-wild-west-game/`;
 // repo and copied into public/.
 const hokieHouseUrl = `${process.env.PUBLIC_URL}/hokie-house-swiper/`;
 
-// Built the same way, by browser/ in the private WeeWoo repo.
-const weewooUrl = `${process.env.PUBLIC_URL}/weewoo/`;
+// Has a GitHub Pages site of its own, so there is no copy in public/.
+const qrTreeUrl = 'https://josephnguyen010-prog.github.io/qr-tree/';
 
 // Five seconds of each app in use, recorded by scripts/record-previews.mjs.
 const preview = (name: string) => `${process.env.PUBLIC_URL}/previews/${name}.mp4`;
@@ -103,11 +103,11 @@ const projects: ProjectItem[] = [
         description: "Swipe Like or Pass on student housing floor plans around Virginia Tech. Roommates start a house hunt together, and the deck shows only places with a bedroom for everyone within the lowest budget. Maps the drive, walk and bus stops to campus. Built with Flask and MySQL, on demo rents; the link opens a version that runs in your browser.",
     },
     {
-        image: weewoo,
-        preview: preview('weewoo'),
-        title: "WeeWoo: AMBER Alert Response Messaging",
-        href: weewooUrl,
-        description: "A messaging prototype for police teams responding to an AMBER Alert, built in a team of four. I owned the response groups module: create a group for an alert, assign officers, search, archive and chart by county. Role-based access for coordinators, officers and partners. Flask, MySQL and Bootstrap, on fictional data; the link opens a version that runs in your browser.",
+        image: qrTree,
+        preview: preview('qr-tree'),
+        title: "QR Tree: A Tree That Folds Into a QR Code",
+        href: qrTreeUrl,
+        description: "Paste a link and it grows into a 3D tree standing on its own QR code. Every leaf belongs to a dark square, so folding the tree flat lands each one in place and the code scans. Four seasons, animals you can pet and feed, and a different tree for every link. Three.js, instanced meshes and custom shaders in one HTML file; the link opens it.",
     },
 ];
 

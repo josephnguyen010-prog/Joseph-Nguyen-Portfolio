@@ -117,13 +117,13 @@ const CLIPS = {
       }
     },
   },
-  weewoo: {
-    url: `${base}/weewoo/`,
+  'qr-tree': {
+    url: 'https://josephnguyen010-prog.github.io/qr-tree/',
+    async setup(p) { await p.locator('[data-s="autumn"]').click(); await wait(2500); },
     async play(p) {
-      await wait(300);
-      await click(p, p.getByText('Jordan Lee. Runs alerts')); await wait(1000);
-      await click(p, p.locator('.nav-link', { hasText: /group/i }).first()); await wait(1000);
-      await scroll(p, 500, 1500);
+      await wait(500);
+      await click(p, p.locator('[data-s="winter"]')); await wait(1300);
+      await click(p, p.locator('#flip')); await wait(3000);
     },
   },
   venus: {
