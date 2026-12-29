@@ -18,7 +18,7 @@ fs.mkdirSync(out, { recursive: true });
 const SIZE = { width: 1360, height: 896 };
 const SECONDS = 5.5;
 // Never hang on a page that will not load.
-setTimeout(() => { console.log('timed out'); process.exit(1); }, 75000);
+setTimeout(() => { console.log('timed out'); process.exit(1); }, 150000);
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 const server = createServer((req, res) => {
@@ -92,7 +92,6 @@ const CLIPS = {
   // them instead: each sign, and the character it calls up, from the app's own art.
   jjk: {
     url: `${base}/jjk/`,
-    noCursor: true,
     async setup(p) {
       await p.evaluate(async () => {
         const signs = [['gojo', 'Gojo'], ['megumi', 'Megumi'], ['yuta', 'Yuta'], ['sukuna', 'Sukuna'], ['malevolent_shrine', 'Malevolent Shrine']];
@@ -131,7 +130,6 @@ const CLIPS = {
     async play(p) { await wait(500); await scroll(p, 2600, 5000); },
   },
   'wild-west': {
-    noCursor: true,
     url: `${base}/joes-wild-west-game/`,
     async setup(p) { await p.locator('#start').click(); await wait(1500); },
     async play(p) {
@@ -144,20 +142,10 @@ const CLIPS = {
   },
 };
 
-// Headless Chrome draws no pointer, so the page gets one.
-const CURSOR = () => addEventListener('DOMContentLoaded', () => {
-  const c = document.createElement('div');
-  c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:26px;height:26px;transform:translate(-99px,-99px)';
-  c.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-7 1-4 7z" fill="#111" stroke="#fff" stroke-width="1.6"/></svg>';
-  document.documentElement.appendChild(c);
-  addEventListener('mousemove', (e) => { c.style.transform = `translate(${e.clientX - 4}px,${e.clientY - 2}px)`; }, true);
-});
-
 const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] });
 async function record(name) {
   const clip = CLIPS[name];
   const page = await (await browser.newContext({ viewport: SIZE, colorScheme: 'light' })).newPage();
-  if (!clip.noCursor) await page.addInitScript(CURSOR);
   page.setDefaultTimeout(6000);
   await page.goto(clip.url, { waitUntil: 'load' });
   await wait(1500);
@@ -193,8 +181,6 @@ async function record(name) {
 }
 
 const names = only.length ? only : Object.keys(CLIPS);
-// Two at a time: more than that and the busy pages start dropping frames.
-await Promise.all([0, 1].map(async () => {
-  while (names.length) { const n = names.shift(); await record(n).catch((e) => console.log(n, 'failed:', e.message.split('\n')[0])); }
-}));
+// One at a time: recording side by side makes the busy pages drop frames.
+for (const n of names) await record(n).catch((e) => console.log(n, 'failed:', e.message.split('\n')[0]));
 process.exit(0);
