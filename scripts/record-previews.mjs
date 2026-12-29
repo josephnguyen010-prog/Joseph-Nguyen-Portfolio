@@ -127,7 +127,21 @@ const CLIPS = {
   },
   venus: {
     url: 'https://www.joinvenusapp.com/',
-    async play(p) { await wait(500); await scroll(p, 2600, 5000); },
+    // Too heavy to scroll quickly and still catch every frame, so it is filmed
+    // slowly and sped up.
+    speed: 2.5,
+    async play(p) {
+      await wait(900);
+      await p.evaluate(() => new Promise((done) => {
+        const t0 = performance.now();
+        const step = (now) => {
+          const k = Math.min((now - t0) / 12000, 1);
+          scrollTo({ top: 3300 * k, behavior: 'instant' });
+          if (k < 1) requestAnimationFrame(step); else done();
+        };
+        requestAnimationFrame(step);
+      }));
+    },
   },
   'wild-west': {
     url: `${base}/joes-wild-west-game/`,
@@ -157,7 +171,8 @@ async function record(name) {
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90 });
-  const until = Date.now() + SECONDS * 1000 + 300;
+  const speed = clip.speed || 1;
+  const until = Date.now() + SECONDS * speed * 1000 + 300;
   let trouble = '';
   await Promise.race([clip.play(page).catch((e) => { trouble = e.message.split('\n')[0]; }), wait(until - Date.now())]);
   await wait(Math.max(0, until - Date.now()));
@@ -166,7 +181,7 @@ async function record(name) {
   let list = '';
   frames.forEach(([t, data], i) => {
     fs.writeFileSync(path.join(dir, `${i}.jpg`), Buffer.from(data, 'base64'));
-    const next = frames[i + 1]?.[0] ?? t + SECONDS; // a still page sends no frames, so hold the last
+    const next = frames[i + 1]?.[0] ?? t + SECONDS * speed; // a still page sends no frames, so hold the last
     list += `file '${i}.jpg'\nduration ${Math.max(next - t, 0.001).toFixed(4)}\n`;
   });
   // concat ignores the last duration unless the file is named again after it.
@@ -174,7 +189,7 @@ async function record(name) {
   fs.writeFileSync(path.join(dir, 'list.txt'), list);
   const file = path.join(out, `${name}.mp4`);
   const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-i', path.join(dir, 'list.txt'), '-t', String(SECONDS),
-    '-vf', 'fps=24,scale=850:560:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-movflags', '+faststart', '-an', file], { encoding: 'utf8' });
+    '-vf', `setpts=PTS/${speed},fps=24,scale=850:560:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-movflags', '+faststart', '-an', file], { encoding: 'utf8' });
   fs.rmSync(dir, { recursive: true });
   console.log(name, frames.length, 'frames', r.stderr || '', fs.existsSync(file) ? `${Math.round(fs.statSync(file).size / 1024)} KB` : 'no file', trouble);
   await page.context().close();
